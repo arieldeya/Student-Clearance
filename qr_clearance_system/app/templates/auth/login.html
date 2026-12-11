@@ -1,8 +1,228 @@
-{% extends "base.html" %}{% block title %}Sign in | UniClear{% endblock %}
-{% block content %}<div class="auth-card card shadow-sm mx-auto"><div class="card-body p-4">
-<h1 class="h4">Sign in</h1><p class="text-muted">Access your university clearance portal.</p>
-<form method="POST"><div class="mb-3"><label class="form-label">Email address</label><input class="form-control" type="email" name="email" required></div>
-<div class="mb-3"><label class="form-label">Password</label><input class="form-control" type="password" name="password" required></div>
-<button class="btn btn-primary w-100">Sign in</button></form>
-<p class="small text-center mt-3 mb-0">New student? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
-</div></div>{% endblock %}
+{% extends "base.html" %}
+
+{% block title %}Sign in | UniClear{% endblock %}
+
+{% block content %}
+
+<div class="uniclear-auth-wrapper">
+
+    <div class="auth-container">
+
+        <!-- LEFT BRANDING SECTION -->
+
+        <section class="auth-branding">
+
+            <div class="auth-brand">
+
+                <div class="auth-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+
+                <div>
+                    <h2>UniClear</h2>
+                    <span>Digital Clearance System</span>
+                </div>
+
+            </div>
+
+            <div class="branding-content">
+
+                <span class="branding-tag">
+                    <i class="fas fa-university me-2"></i>
+                    UNIVERSITY PORTAL
+                </span>
+
+                <h1>
+                    Your University Clearance,
+                    <span>Simplified.</span>
+                </h1>
+
+                <p>
+                    Manage your university clearance process
+                    efficiently through one secure and convenient
+                    digital platform.
+                </p>
+
+                <div class="branding-features">
+
+                    <div>
+                        <i class="fas fa-check-circle"></i>
+                        Easy online clearance applications
+                    </div>
+
+                    <div>
+                        <i class="fas fa-shield-alt"></i>
+                        Secure student information
+                    </div>
+
+                    <div>
+                        <i class="fas fa-qrcode"></i>
+                        QR-code certificate verification
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="branding-footer">
+                <i class="fas fa-lock me-2"></i>
+                Secure University Clearance Management
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT LOGIN SECTION -->
+
+        <section class="auth-form-section">
+
+            <div class="auth-form-card">
+
+                <div class="auth-mobile-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    UniClear
+                </div>
+
+                <div class="auth-heading">
+
+                    <span class="welcome-label">WELCOME BACK</span>
+
+                    <h2>Sign in to your account</h2>
+
+                    <p>
+                        Enter your credentials to access your
+                        university clearance portal.
+                    </p>
+
+                </div>
+
+
+                <form method="POST">
+
+                    <div class="mb-4">
+
+                        <label for="email" class="form-label">
+                            Email address
+                        </label>
+
+                        <div class="auth-input-group">
+
+                            <i class="fas fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                class="form-control"
+                                placeholder="Enter your email address"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="mb-4">
+
+                        <label for="password" class="form-label">
+                            Password
+                        </label>
+
+                        <div class="auth-input-group">
+
+                            <i class="fas fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="form-control"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="togglePassword"
+                                aria-label="Show password"
+                            >
+                                <i class="fas fa-eye"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="auth-submit-btn">
+
+                        Sign In
+
+                        <i class="fas fa-arrow-right ms-2"></i>
+
+                    </button>
+
+                </form>
+
+
+                <div class="auth-divider">
+                    <span>SECURE ACCESS</span>
+                </div>
+
+
+                <p class="auth-register-text">
+                    New student?
+                    <a href="{{ url_for('auth.register') }}">
+                        Create an account
+                    </a>
+                </p>
+
+
+                <div class="auth-security-note">
+
+                    <i class="fas fa-shield-alt"></i>
+
+                    <span>
+                        Your account information is protected.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+
+    togglePassword.addEventListener("click", function () {
+
+        const isPassword = passwordInput.type === "password";
+
+        passwordInput.type = isPassword ? "text" : "password";
+
+        this.innerHTML = isPassword
+            ? '<i class="fas fa-eye-slash"></i>'
+            : '<i class="fas fa-eye"></i>';
+
+        this.setAttribute(
+            "aria-label",
+            isPassword ? "Hide password" : "Show password"
+        );
+
+    });
+
+</script>
+
+{% endblock %}

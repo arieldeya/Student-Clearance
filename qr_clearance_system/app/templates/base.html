@@ -165,12 +165,16 @@
 
                 {% else %}
 
-                    <a class="btn btn-sm btn-outline-light"
-                       href="{{ url_for('auth.login') }}">
-                        Login
-                    </a>
+    {% if request.endpoint != 'auth.login' %}
 
-                {% endif %}
+        <a class="btn btn-sm btn-outline-light"
+           href="{{ url_for('auth.login') }}">
+            Login
+        </a>
+
+    {% endif %}
+
+{% endif %}
 
             </div>
 
